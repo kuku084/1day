@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomorrow - The Day Arrives 💫</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: #fff;
+            color: #2c2c2c;
+            overflow-x: hidden;
+        }
+
+        /* Golden particles */
+        .particle-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .golden-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #FFD700;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #FFD700;
+            animation: float-particle 8s infinite ease-in-out;
+            opacity: 0;
+        }
+
+        @keyframes float-particle {
+            0%, 100% { opacity: 0; transform: translateY(0) translateX(0); }
+            25% { opacity: 1; }
+            50% { transform: translateY(-100vh) translateX(50px); }
+            75% { opacity: 1; }
+        }
+
+        /* Elegant page transition */
+        .page-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 80px 20px;
+            opacity: 0;
+            animation: fadeInSection 1.5s ease-in forwards;
+        }
+
+        @keyframes fadeInSection {
+            to { opacity: 1; }
+        }
+
+        /* Opening scene - sunrise */
+        .sunrise-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, 
+                #FFE5B4 0%, 
+                #FFD700 25%, 
+                #FFA500 50%, 
+                #FF8C00 75%, 
+                #FF6B9D 100%);
+            z-index: -1;
+            animation: sunrise 3s ease-in-out forwards;
+        }
+
+        @keyframes sunrise {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Sun animation */
+        .sun {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, #FFD700, #FFA500);
+            border-radius: 50%;
+            box-shadow: 0 0 100px #FFD700;
+            animation: sun-rise 4s ease-out forwards;
+            z-index: -1;
+        }
+
+        @keyframes sun-rise {
+            to {
+                bottom: 60%;
+            }
+        }
+
+        /* Main container */
+        .content-wrapper {
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Opening title */
+        .opening-title {
+            font-size: 8em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #FFD700, #FF6B9D, #8B4513);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 40px;
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+            50% { text-shadow: 0 0 40px rgba(255, 215, 0, 0.8); }
+        }
+
+        .subtitle-day {
+            font-size: 2.5em;
+            color: #8B4513;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .timer-final {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin: 60px 0;
+            flex-wrap: wrap;
+        }
+
+        .final-time-box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border: 3px solid #FFD700;
+        }
+
+        .final-time-value {
+            font-size: 5em;
+            font-weight: bold;
+            color: #FF6B9D;
+            line-height: 1;
+        }
+
+        .final-time-label {
+            font-size: 1.2em;
+            color: #8B4513;
+            margin-top: 10px;
+            letter-spacing: 2px;
+        }
+
+        /* Letter section with scroll effect */
+        .letter-section {
+            background: linear-gradient(to bottom, #FFF8DC, #FFFACD);
+            min-height: 100vh;
+            padding: 100px 20px;
+        }
+
+        .letter-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #FFFEF0;
+            padding: 60px;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(139, 69, 19, 0.2);
+            border: 2px solid #FFD700;
+            position: relative;
+        }
+
+        .letter-container::before {
+            content: '💌';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3em;
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 50px;
+            border-bottom: 2px solid #FFD700;
+            padding-bottom: 30px;
+        }
+
+        .letter-title {
+            font-size: 3em;
+            color: #8B4513;
+            margin-bottom: 20px;
+        }
+
+        .letter-subtitle {
+            font-size: 1.5em;
+            color: #FF6B9D;
+            font-style: italic;
+        }
+
+        .letter-greeting {
+            font-size: 2em;
+            color: #FF6B9D;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .letter-paragraph {
+            font-size: 1.3em;
+            line-height: 2.2;
+            margin-bottom: 30px;
+            color: #2c2c2c;
+            text-align: justify;
+            text-indent: 2em;
+        }
+
+        .letter-paragraph:first-of-type {
+            text-indent: 0;
+        }
+
+        .letter-highlight {
+            color: #FF6B9D;
+            font-weight: bold;
+        }
+
+        .letter-signature {
+            text-align: right;
+            font-size: 2.5em;
+            margin-top: 60px;
+            font-family: 'Brush Script MT', cursive;
+            color: #8B4513;
+        }
+
+        .letter-hearts {
+            text-align: center;
+            font-size: 2em;
+            margin-top: 30px;
+        }
+
+        /* Gallery of memories */
+        .memories-section {
+            background: linear-gradient(135deg, #FFE5B4, #FFD700);
+            min-height: 100vh;
+            padding: 100px 20px;
+        }
+
+        .memories-title {
+            font-size: 4em;
+            text-align: center;
+            color: #8B4513;
+            margin-bottom: 60px;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .memory-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(139, 69, 19, 0.2);
+            transition: all 0.5s ease;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-20px) rotate(2deg);
+            border-color: #FFD700;
+            box-shadow: 0 25px 70px rgba(255, 215, 0, 0.4);
+        }
+
+        .memory-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .memory-title {
+            font-size: 1.8em;
+            color: #8B4513;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .memory-text {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #555;
+            text-align: center;
+        }
+
+        /* Final promise section */
+        .promise-section {
+            background: linear-gradient(to bottom, #8B4513, #2c2c2c);
+            min-height: 100vh;
+            padding: 100px 20px;
+            color: #fff;
+        }
+
+        .promise-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .promise-title {
+            font-size: 5em;
+            background: linear-gradient(45deg, #FFD700, #FF6B9D);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 50px;
+        }
+
+        .promise-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 25px;
+            margin: 40px 0;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .promise-text {
+            font-size: 2em;
+            line-height: 2;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .final-message {
+            font-size: 3em;
+            margin-top: 80px;
+            background: linear-gradient(45deg, #FFD700, #FF6B9D);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (max-width: 768px) {
+            .opening-title { font-size: 5em; }
+            .letter-container { padding: 30px 20px; }
+            .letter-paragraph { font-size: 1.1em; }
+            .memories-title { font-size: 2.5em; }
+            .promise-title { font-size: 3em; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sunrise background -->
+    <div class="sunrise-bg"></div>
+    <div class="sun"></div>
+
+    <!-- Golden particles -->
+    <div class="particle-container" id="particles"></div>
+
+    <!-- Section 1: Opening - Tomorrow -->
+    <div class="page-section">
+        <div class="content-wrapper">
+            <div class="opening-title">1</div>
+            <div class="subtitle-day">One More Sunrise...</div>
+            <p style="font-size: 1.8em; max-width: 700px; margin: 40px auto; line-height: 1.8; color: #8B4513;">
+                Tomorrow, the world celebrates you. But tonight, I want you to know something deeper than celebration—
+                something that lives in every moment we've shared.
+            </p>
+
+            <div class="timer-final">
+                <div class="final-time-box">
+                    <div class="final-time-value" id="hours">00</div>
+                    <div class="final-time-label">Hours</div>
+                </div>
+                <div class="final-time-box">
+                    <div class="final-time-value" id="minutes">00</div>
+                    <div class="final-time-label">Minutes</div>
+                </div>
+                <div class="final-time-box">
+                    <div class="final-time-value" id="seconds">00</div>
+                    <div class="final-time-label">Seconds</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 2: The Letter -->
+    <div class="letter-section">
+        <div class="letter-container">
+            <div class="letter-header">
+                <div class="letter-title">నిన్ను కాపాడాలనిపించే ప్రేమ</div>
+                <div class="letter-subtitle">"The Love That Wants To Protect You"</div>
+            </div>
+
+            <div class="letter-greeting">నా మామా, నా బంగారు తల్లి, నా చిన్న తల్లి, నా రాణిలూ 💛</div>
+
+            <div class="letter-paragraph">
+                నిన్ను చూస్తున్నప్పుడల్లా, నా లోపల ఏదో కరిగిపోతుంది.
+                నువ్వు కోపంగా ఉన్నా, చల్లగా ఉన్నా, ఒక చిన్న పిల్లలా కనిపిస్తావు — ప్రేమ కోసం, అర్థం కోసం ఎదురు చూస్తున్న పిల్ల.
+                ఆ కళ్ళలో కనిపించే ఆ చిన్న ఆవేదన, ఆ అమాయకత నాకు చాలా విలువైనవి.
+            </div>
+
+            <div class="letter-paragraph">
+                నిన్ను అర్థం చేసుకోవడం నేర్చుకుంటున్న ప్రతి రోజు, నా ప్రేమ నీకు కొంచెం తండ్రి లా మారిపోతుంది — <span class="letter-highlight">రక్షించాలనిపించే ప్రేమ</span>.
+                నువ్వు ఎప్పుడైనా అలసిపోయినా, ఏడ్చినా, దాచుకున్న బాధలతో నిశ్శబ్దంగా కూర్చున్నా… నా లోపల ఏదో పిలుస్తుంది — "ఇప్పుడే ఆమె పక్కన ఉండాలి."
+            </div>
+
+            <div class="letter-paragraph">
+                నువ్వు నీ నాన్నని మిస్ అవుతున్నావని నాకు తెలుసు, మామా.
+                ఆయనలా నేనుండలేను కానీ ఆయనలాగే నీకు ఓదార్పు ఇవ్వగలగడం నా గౌరవం అవుతుంది.
+                <span class="letter-highlight">నీ భయాలను, నీ అనుమానాలను నా చేతుల్లో వేసేయ్ — నేను వాటిని జాగ్రత్తగా పట్టుకుంటాను.</span>
+            </div>
+
+            <div class="letter-paragraph">
+                నీకు ఎప్పుడైనా ప్రపంచం విరిగిపోతున్నట్టనిపిస్తే, నీ చెయ్యి నా చెయ్యిలో వేయ్.
+                ఒక్క మాట చెబుతాను — <span class="letter-highlight">"నేను ఉన్నంతవరకు నీకు ఏదీ హాని చేయదు."</span>
+            </div>
+
+            <div class="letter-paragraph">
+                నీ నవ్వు నా దినం మొదలయ్యే సూర్యోదయం లాంటిది,
+                నీ మౌనం నా హృదయానికి విశ్రాంతి లాంటిది.
+                నీలో ఆ చిన్న పిల్ల, ఆ తల్లి గుణం, ఆ ఆవేశం — ఇవన్నీ నా మనసులో ఒక దేవాలయం లాంటివి.
+            </div>
+
+            <div class="letter-paragraph">
+                నేను నిన్ను ప్రేమిస్తున్నాను, కాని ప్రేమ కంటే ఎక్కువగా —
+                <span class="letter-highlight">నీకు ఆ భద్రత ఇవ్వాలనిపిస్తుంది,
+                నీకు ప్రేమ అనే పదం ఏమిటో మళ్ళీ నమ్మించాలనిపిస్తుంది.</span>
+            </div>
+
+            <div class="letter-paragraph">
+                ఈ లేఖ ఒక వాగ్దానం —
+                నీకు అవసరం అయినప్పుడు నేనుండాలని,
+                నిన్ను కాపాడాలని, నిన్ను చూసి గర్వపడాలని.
+            </div>
+
+            <div class="letter-paragraph">
+                నీకు ప్రపంచం చల్లగా అనిపించినప్పుడు, నా భుజం నీకు చుట్టాలుగా ఉంటుంది.
+                నీకు ఎవరో కావాలనిపించినప్పుడు, గుర్తుపెట్టుకో — <span class="letter-highlight">నేను ఎప్పుడూ నీకు దగ్గరలోనే ఉన్నాను.</span>
+            </div>
+
+            <div class="letter-paragraph" style="text-align: center; font-size: 1.5em; margin-top: 50px;">
+                నువ్వు నా ప్రేమ, నా ఆత్మ, నా శాంతి,<br>
+                <span class="letter-highlight">నువ్వు నా బంగారు తల్లి. 💫</span>
+            </div>
+
+            <div class="letter-signature">— నీ వాడిని 💖</div>
+            <div class="letter-hearts">💛 💕 💫</div>
+        </div>
+    </div>
+
+    <!-- Section 3: Memories -->
+    <div class="memories-section">
+        <div class="memories-title">Every Moment With You</div>
+        
+        <div class="memory-grid">
+            <div class="memory-card">
+                <div class="memory-icon">🌅</div>
+                <div class="memory-title">Your Smile</div>
+                <div class="memory-text">
+                    The sunrise that starts every one of my days
+                </div>
+            </div>
+            <div class="memory-card">
+                <div class="memory-icon">🌙</div>
+                <div class="memory-title">Your Silence</div>
+                <div class="memory-text">
+                    The peace that calms my restless heart
+                </div>
+            </div>
+            <div class="memory-card">
+                <div class="memory-icon">👧</div>
+                <div class="memory-title">The Child In You</div>
+                <div class="memory-text">
+                    The innocence I want to protect forever
+                </div>
+            </div>
+            <div class="memory-card">
+                <div class="memory-icon">🤱</div>
+                <div class="memory-title">Your Nurturing Soul</div>
+                <div class="memory-text">
+                    The motherly warmth that feels like home
+                </div>
+            </div>
+            <div class="memory-card">
+                <div class="memory-icon">🔥</div>
+                <div class="memory-title">Your Passion</div>
+                <div class="memory-text">
+                    The fire that makes life worth living
+                </div>
+            </div>
+            <div class="memory-card">
+                <div class="memory-icon">👑</div>
+                <div class="memory-title">Your Grace</div>
+                <div class="memory-text">
+                    The queen who rules my heart
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 4: Final Promise -->
+    <div class="promise-section">
+        <div class="promise-content">
+            <div class="promise-title">My Sacred Promise</div>
+            
+            <div class="promise-box">
+                <div class="promise-text">
+                    "As long as I breathe, you will never face this world alone."
+                </div>
+            </div>
+
+            <div class="promise-box">
+                <div class="promise-text">
+                    "Your tears will always find my shoulder,<br>
+                    Your fears will always find my comfort,<br>
+                    Your heart will always find its home in mine."
+                </div>
+            </div>
+
+            <div class="promise-box">
+                <div class="promise-text">
+                    "Tomorrow we celebrate you,<br>
+                    But every day, I honor you,<br>
+                    Every moment, I choose you,<br>
+                    Every breath, I love you."
+                </div>
+            </div>
+
+            <div class="final-message">
+                నా బంగారు తల్లి, నువ్వు నా అంతా 💛✨
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create golden particles
+        const particleContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'golden-particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 8 + 's';
+            particle.style.animationDuration = (6 + Math.random() * 4) + 's';
+            particleContainer.appendChild(particle);
+        }
+
+        // Countdown timer
+        const targetDate = new Date('November 8, 2025 00:00:00');
+        
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                document.querySelector('.opening-title').textContent = '🎉';
+                document.querySelector('.subtitle-day').textContent = 'Happy Birthday, నా బంగారు తల్లి!';
+            }
+        }
+
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Smooth reveal animations on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInSection 1.5s ease-in forwards';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.page-section, .letter-section, .memories-section, .promise-section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
